@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "texturemod",
+  "version": "1.0.0",
+  "name": "Meine Texturen",
+  "description": "Eigene Texturen im Spiel hochladen und einzeln ein- und ausschalten.",
+  "environment": "client",
+  "entrypoints": { "client": ["de.texturemod.TextureModClient"] },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${mc_range}",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

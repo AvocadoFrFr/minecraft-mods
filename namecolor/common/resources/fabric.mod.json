@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "namecolor",
+  "version": "1.0.0",
+  "name": "NameColor",
+  "description": "Faerbt Spielernamen nur fuer dich ein.",
+  "environment": "client",
+  "entrypoints": { "client": ["de.namecolor.NameColorClient"] },
+  "mixins": ["namecolor.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${mc_range}",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
