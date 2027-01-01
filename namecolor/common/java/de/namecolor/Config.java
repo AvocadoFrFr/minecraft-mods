@@ -8,6 +8,8 @@ import net.minecraft.network.chat.Component;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Config {
     private static final Gson GSON = new Gson();
@@ -18,11 +20,11 @@ public class Config {
     public static class Data {
         public boolean enabled = true;
         public int color = 0x55FFFF;
+        public List<Integer> favorites = new ArrayList<>();
     }
 
     public static Component recolor(Component original) {
         if (!data.enabled || original == null) return original;
-        // Alte Farbcodes entfernen, sonst ueberschreiben sie unsere Farbe
         String text = ChatFormatting.stripFormatting(original.getString());
         return Component.literal(text).withColor(data.color);
     }
@@ -32,8 +34,9 @@ public class Config {
         try {
             Data loaded = GSON.fromJson(Files.readString(FILE), Data.class);
             if (loaded != null) data = loaded;
+            if (data.favorites == null) data.favorites = new ArrayList<>();
         } catch (IOException | RuntimeException e) {
-            System.err.println("[NameColor] Config konnte nicht geladen werden: " + e);
+            System.err.println("[ChromaTag] Config konnte nicht geladen werden: " + e);
         }
     }
 
@@ -41,7 +44,7 @@ public class Config {
         try {
             Files.writeString(FILE, GSON.toJson(data));
         } catch (IOException e) {
-            System.err.println("[NameColor] Config konnte nicht gespeichert werden: " + e);
+            System.err.println("[ChromaTag] Config konnte nicht gespeichert werden: " + e);
         }
     }
 }

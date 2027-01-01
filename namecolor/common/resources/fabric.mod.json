@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "namecolor",
-  "version": "1.0.0",
-  "name": "NameColor",
-  "description": "Faerbt Spielernamen nur fuer dich ein.",
+  "version": "1.1.0",
+  "name": "ChromaTag",
+  "description": "Faerbt Spielernamen nur fuer dich ein, mit Favoriten.",
+  "icon": "assets/namecolor/icon.png",
   "environment": "client",
   "entrypoints": { "client": ["de.namecolor.NameColorClient"] },
   "mixins": ["namecolor.mixins.json"],
