@@ -6,4 +6,4 @@ pluginManagement {
     }
 }
 rootProject.name = 'texturemod'
-include 'mc1210', 'mc1219'
+include 'mc1219'
