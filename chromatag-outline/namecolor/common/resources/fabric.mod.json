@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "namecolor",
+  "version": "1.2.0",
+  "name": "ChromaTag",
+  "description": "Recolors and outlines player names, only visible to you.",
+  "icon": "assets/namecolor/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["de.namecolor.NameColorClient"] },
+  "mixins": ["namecolor.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${mc_range}",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
